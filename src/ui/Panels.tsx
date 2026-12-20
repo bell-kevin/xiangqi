@@ -22,6 +22,16 @@ interface PlayerBarProps {
   inCheck: boolean;
 }
 
+/** Most valuable first: chariot, cannon, horse, advisor, elephant, soldier. */
+const CAPTURE_ORDER = [5, 6, 4, 2, 3, 7, 1];
+
+/** Captured pieces as [piece, how many], one entry per kind, so the tray stays short on a phone. */
+const groupCaptured = (pieces: number[]): [number, number][] => {
+  const counts = new Map<number, number>();
+  for (const piece of pieces) counts.set(piece, (counts.get(piece) ?? 0) + 1);
+  return [...counts].sort((a, b) => CAPTURE_ORDER.indexOf(a[0] & 7) - CAPTURE_ORDER.indexOf(b[0] & 7));
+};
+
 export const PlayerBar = ({ color, setup, captured, pieceStyle, active, thinking, inCheck }: PlayerBarProps) => {
   const { name, detail } = playerLabel(color, setup);
   return (
@@ -42,8 +52,11 @@ export const PlayerBar = ({ color, setup, captured, pieceStyle, active, thinking
         </span>
       </div>
       <div className="captured" aria-label={`${captured.length} pieces captured`}>
-        {captured.map((piece, i) => (
-          <MiniPiece key={i} piece={piece} style={pieceStyle} size={22} />
+        {groupCaptured(captured).map(([piece, count]) => (
+          <span key={piece} className="captured-group">
+            <MiniPiece piece={piece} style={pieceStyle} size={22} />
+            {count > 1 && <span className="captured-count">{count}</span>}
+          </span>
         ))}
       </div>
     </div>

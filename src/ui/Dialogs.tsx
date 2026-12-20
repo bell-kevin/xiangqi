@@ -175,13 +175,13 @@ export const NewGameDialog = ({
       {mode === 'ai' ? (
         <>
           <Choice<Color | 'random'>
-            label="You play"
+            label="You play (Red moves first)"
             value={color}
             onChange={setColor}
             columns={3}
             options={[
-              { value: RED, label: <span className="choice-with-icon"><MiniPiece piece={(RED << 3) | 1} style="traditional" size={22} /> Red</span>, hint: 'moves first' },
-              { value: BLACK, label: <span className="choice-with-icon"><MiniPiece piece={(BLACK << 3) | 1} style="traditional" size={22} /> Black</span>, hint: 'moves second' },
+              { value: RED, label: <span className="choice-with-icon"><MiniPiece piece={(RED << 3) | 1} style="traditional" size={22} /> Red</span> },
+              { value: BLACK, label: <span className="choice-with-icon"><MiniPiece piece={(BLACK << 3) | 1} style="traditional" size={22} /> Black</span> },
               { value: 'random', label: 'Random' },
             ]}
           />

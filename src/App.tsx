@@ -113,7 +113,7 @@ export default function App() {
           </span>
         </h1>
         <nav className="topbar-actions" aria-label="Game menu">
-          <button type="button" className="btn primary compact" onClick={() => setDialog('new')}>
+          <button type="button" className="btn primary compact" onClick={() => setDialog('new')} aria-label="New game">
             <PlusIcon />
             <span className="label-md">New game</span>
           </button>
