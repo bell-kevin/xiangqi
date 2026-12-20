@@ -149,16 +149,9 @@
   letter-spacing: 0.01em;
 }
 .brand-mark {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #fffaf0, #f2dcae 70%, #d4ad70);
-  color: #b42318;
-  font-family: 'Kaiti TC', 'BiauKai', 'STKaiti', 'KaiTi', 'Noto Serif TC', serif;
-  font-size: 22px;
-  box-shadow: inset 0 0 0 2px #b42318, 0 2px 6px rgba(0, 0, 0, 0.4);
+  width: 38px;
+  height: 38px;
+  flex: none;
 }
 .brand-sub {
   font-weight: 500;
@@ -199,6 +192,21 @@
   display: flex;
   flex-direction: column;
   gap: var(--gap);
+}
+
+/* Stacked layout: the move buttons come straight after the board, so they
+ * stay in reach even when the browser's bars or a larger text size leave
+ * little room; the status line follows them. */
+.side-panel .controls {
+  order: -1;
+}
+@media (max-width: 480px) {
+  .status-card {
+    padding: 10px 14px;
+  }
+  .status-text {
+    font-size: 0.95rem;
+  }
 }
 
 /* Side by side once there is room for a panel next to a decent board. */
@@ -359,11 +367,11 @@
  * Player bars
  * ------------------------------------------------------------------------- */
 .player-bar {
-  height: var(--bar-h);
+  min-height: var(--bar-h);
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 12px;
+  padding: 5px 12px;
   border-radius: 12px;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -451,7 +459,8 @@
 @media (max-width: 480px) {
   .player-bar {
     gap: 8px;
-    padding: 0 10px;
+    padding-left: 10px;
+    padding-right: 10px;
   }
   .player-names {
     flex-direction: column;
