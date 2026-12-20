@@ -11,12 +11,21 @@
 
 const CACHE = `xiangqi-${VERSION}`;
 
+// A new version takes over as soon as it has cached everything, rather than
+// waiting for every tab of the old one to close; the page reloads itself onto
+// it (see main.tsx), so an update shows on the next visit or reload.
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)));
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      // `reload` skips the browser's HTTP cache, which GitHub Pages lets keep
+      // files for ten minutes, so the new version never caches old files.
+      .then((cache) => cache.addAll(PRECACHE.map((url) => new Request(url, { cache: 'reload' }))))
+      .then(() => self.skipWaiting()),
+  );
 });
 
-// A new version takes over once every tab of the old one has closed, and
-// clears out the old version's cache as it does.
+// On taking over, clear out the old version's cache.
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
@@ -50,8 +59,10 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') {
     // The page itself: from the network when there is one, so a new release
     // shows up on the next visit, and from the cache when offline.
+    // `no-cache` asks the server whether the page changed instead of trusting
+    // the browser's ten-minute HTTP cache, so a new release is seen at once.
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-cache' })
         .then((response) => remember('./', response))
         .catch(() =>
           caches.match('./', { ignoreVary: true }).then((cached) => cached ?? Response.error()),
