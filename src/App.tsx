@@ -15,6 +15,7 @@ import {
 } from './ui/icons';
 import { sideName } from './ui/labels';
 import { MoveList, PlayerBar } from './ui/Panels';
+import { GLYPHS } from './ui/glyphs';
 import { PieceDefs } from './ui/Piece';
 import { RulesDialog } from './ui/RulesDialog';
 import { resultReason, resultTitle } from './ui/controller';
@@ -105,9 +106,12 @@ export default function App() {
 
       <header className="topbar">
         <h1 className="brand">
-          <span className="brand-mark" aria-hidden="true">
-            象
-          </span>
+          <svg className="brand-mark" viewBox="-50 -50 104 104" aria-hidden="true">
+            <circle cx="2" cy="5" r="45" fill="#000" opacity=".32" />
+            <circle r="45" fill="url(#piece-body)" strokeWidth="3" style={{ stroke: 'var(--piece-edge)' }} />
+            <circle r="37" fill="none" strokeWidth="3" style={{ stroke: 'var(--ink-red)' }} />
+            <path d={GLYPHS['象']} transform="scale(.58)" style={{ fill: 'var(--ink-red)' }} />
+          </svg>
           <span className="brand-text">
             Xiangqi <span className="brand-sub">Chinese chess</span>
           </span>
