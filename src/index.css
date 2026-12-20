@@ -128,7 +128,16 @@
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  /* No top padding in a browser: some phone browsers report the status bar's
+   * height as a safe area even though their own address bar sits below it,
+   * which left a blank band above the header. */
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+/* Installed to the home screen, the page does start under the status bar. */
+@media (display-mode: standalone) {
+  .app {
+    padding-top: env(safe-area-inset-top);
+  }
 }
 
 .topbar {
@@ -175,7 +184,7 @@
   /* Stacked: the board uses the full width, or as much height as leaves room for the bars and controls. */
   --board-w: min(
     100vw - 16px,
-    (100dvh - var(--topbar-h) - 2 * var(--bar-h) - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) *
+    (100dvh - var(--topbar-h) - 2 * var(--bar-h) - 96px - env(safe-area-inset-bottom)) *
       var(--board-ratio),
     760px
   );
