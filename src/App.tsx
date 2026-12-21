@@ -80,7 +80,7 @@ export default function App() {
 
   const bottom: Color = x.flipped ? BLACK : RED;
   const top: Color = x.flipped ? RED : BLACK;
-  const captured = game.capturedPieces();
+  const captured = shown.capturedPieces();
   // The pieces a player has taken are the other side's losses.
   const takenBy = (color: Color) => (color === RED ? captured[BLACK] : captured[RED]);
 
@@ -90,7 +90,8 @@ export default function App() {
   const faceToFace = setup.mode === 'local' && setup.orientation === 'face-to-face';
 
   let status: string;
-  if (game.result) status = `${resultTitle(game.result, setup)}. ${resultReason(game.result, setup)}`;
+  if (reviewing) status = `Reviewing move ${x.viewPly} of ${game.ply}. ${sideName(shown.side)} to move${shown.inCheck() ? ' and in check!' : '.'}`;
+  else if (game.result) status = `${resultTitle(game.result, setup)}. ${resultReason(game.result, setup)}`;
   else if (x.thinking) status = 'The computer is thinking…';
   else if (setup.mode === 'ai' && game.side !== setup.humanColor) status = 'The computer is about to move.';
   else if (setup.mode === 'ai') status = game.inCheck() ? 'You are in check! Protect your general.' : 'Your move.';
@@ -137,9 +138,9 @@ export default function App() {
             setup={setup}
             captured={takenBy(top)}
             pieceStyle={settings.pieceStyle}
-            active={!game.result && game.side === top}
-            thinking={x.thinking && game.side === top}
-            inCheck={!game.result && game.side === top && game.inCheck()}
+            active={!shown.result && shown.side === top}
+            thinking={!reviewing && x.thinking && shown.side === top}
+            inCheck={!shown.result && shown.side === top && shown.inCheck()}
           />
           <div className={`board-frame ${faceToFace ? 'is-face-to-face' : ''}`}>
             <Board
@@ -173,9 +174,9 @@ export default function App() {
             setup={setup}
             captured={takenBy(bottom)}
             pieceStyle={settings.pieceStyle}
-            active={!game.result && game.side === bottom}
-            thinking={x.thinking && game.side === bottom}
-            inCheck={!game.result && game.side === bottom && game.inCheck()}
+            active={!shown.result && shown.side === bottom}
+            thinking={!reviewing && x.thinking && shown.side === bottom}
+            inCheck={!shown.result && shown.side === bottom && shown.inCheck()}
           />
         </section>
 

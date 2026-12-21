@@ -106,7 +106,7 @@ export const MoveList = ({ records, notation, viewPly, startsWithBlack, onView, 
         type="button"
         className={`move-cell ${entry.ply === current ? 'is-current' : ''} ${color === RED ? 'is-red' : 'is-black'}`}
         onClick={() => onView(entry.ply === records.length ? null : entry.ply)}
-        aria-label={`Move ${Math.ceil(entry.ply / 2)}, ${sideName(color)}: ${text}`}
+        aria-label={`Move ${Math.ceil((entry.ply + (startsWithBlack ? 1 : 0)) / 2)}, ${sideName(color)}: ${text}`}
       >
         {text}
         {entry.record.givesCheck && <span className="check-mark">+</span>}
