@@ -51,7 +51,7 @@ export const PlayerBar = ({ color, setup, captured, pieceStyle, active, thinking
           )}
         </span>
       </div>
-      <div className="captured" aria-label={`${captured.length} pieces captured`}>
+      <div className="captured" role="group" aria-label={`${captured.length} pieces captured`}>
         {groupCaptured(captured).map(([piece, count]) => (
           <span key={piece} className="captured-group">
             <MiniPiece piece={piece} style={pieceStyle} size={22} />
