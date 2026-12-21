@@ -1,3 +1,8 @@
+import { chooseMove, levelById } from '../engine/bot';
+import { Game } from '../engine/game';
+import { toIccs } from '../engine/notation';
+import { Searcher } from '../engine/search';
+
 /** Messages between the page and the AI worker. */
 export interface BotRequest {
   id: number;
@@ -22,6 +27,7 @@ export interface BotReply {
  */
 export class BotClient {
   private worker: Worker | null = null;
+  private localSearcher?: Searcher;
   private nextId = 1;
   private pending = new Map<number, { resolve: (reply: BotReply) => void; reject: (error: Error) => void }>();
 
@@ -45,14 +51,29 @@ export class BotClient {
     return this.worker;
   }
 
-  request(fen: string, moves: string[], level: number): Promise<BotReply> {
+  async request(fen: string, moves: string[], level: number): Promise<BotReply> {
     const id = this.nextId++;
-    const worker = this.ensureWorker();
-    return new Promise((resolve, reject) => {
-      this.pending.set(id, { resolve, reject });
-      const message: BotRequest = { id, fen, moves, level };
-      worker.postMessage(message);
-    });
+    try {
+      const worker = this.ensureWorker();
+      return await new Promise<BotReply>((resolve, reject) => {
+        this.pending.set(id, { resolve, reject });
+        const message: BotRequest = { id, fen, moves, level };
+        worker.postMessage(message);
+      });
+    } catch {
+      // A blocked worker or a failed module download must not strand the
+      // computer's turn. Keep the search short on the browser's UI thread.
+      this.pending.delete(id);
+      this.localSearcher ??= new Searcher();
+      const choice = chooseMove(Game.fromMoves(fen, moves), { ...levelById(level), timeMs: 100 }, this.localSearcher);
+      return {
+        id,
+        move: choice.move ? toIccs(choice.move) : null,
+        score: choice.score,
+        depth: choice.depth,
+        fromBook: choice.fromBook,
+      };
+    }
   }
 
   /** Abandons any search in progress. Its promise never settles. */
