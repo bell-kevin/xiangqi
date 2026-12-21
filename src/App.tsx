@@ -106,7 +106,7 @@ export default function App() {
       </svg>
 
       <header className="topbar">
-        <h1 className="brand">
+        <h1 className="brand" aria-label="Xiangqi, Chinese chess">
           <svg className="brand-mark" viewBox="-50 -50 104 104" aria-hidden="true">
             <circle cx="2" cy="5" r="45" fill="#000" opacity=".32" />
             <circle r="45" fill="url(#piece-body)" strokeWidth="3" style={{ stroke: 'var(--piece-edge)' }} />
